@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MILOR | Ingeniería, Biopolímeros e Infraestructura (Colombia & México)</title>
+  <meta name="description" content="Grupo MILOR — Soluciones estratégicas en biopolímeros, tuberías industriales, obra civil e infraestructura eléctrica en Colombia y México." />
+  <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://drive.google.com; form-action https://formsubmit.co; connect-src 'self';" />
+
+  <!-- Open Graph / Vista Previa en WhatsApp y Redes -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MILOR | Ingeniería, Biopolímeros e Infraestructura" />
+  <meta property="og:description" content="Operación binacional México - Colombia. Especialistas en biopolímeros, redes hidráulicas, obra civil e infraestructura eléctrica." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon SVG Corporativo Integrado -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230F3D6C'/%3E%3Cpolygon points='50,10 85,30 85,70 50,90 15,70 15,30' stroke='%23FFD700' stroke-width='6' fill='none'/%3E%3Cpath d='M32 64 V36 L50 50 L68 36 V64' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-blue: #0F3D6C;
+      --navy-dark: #071D36;
+      --electric-blue: #1E5FA8;
+      --gold: #FFD700;
+      --gold-hover: #E6C200;
+      --gray-bg: #F4F6F9;
+      --gray-card: #FFFFFF;
+      --text-dark: #1F2937;
+      --text-muted: #4B5563;
+      --font-main: 'Montserrat', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: var(--font-main);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--gray-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Botón Flotante WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 25px;
+      right: 25px;
+      background-color: #25D366;
+      border-radius: 50%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+    .whatsapp-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background-color: var(--navy-blue);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-svg {
+      width: 42px;
+      height: 42px;
+    }
+    .logo-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: 2.5px;
+      line-height: 1;
+    }
+    .logo-subtitle {
+      color: var(--gold);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .nav-links a {
+      color: #FFFFFF;
+      text-decoration: none;
+      margin: 0 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: color 0.3s;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .selectors {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .switch-pill {
+      display: inline-flex;
+      background: var(--navy-dark);
+      border: 1px solid rgba(255,215,0,0.45);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .switch-btn {
+      background: transparent;
+      color: #E5E7EB;
+      border: none;
+      padding: 6px 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: all 0.2s ease;
+    }
+    .switch-btn.active {
+      background: var(--gold);
+      color: #071D36;
+    }
+    .switch-btn:hover:not(.active) {
+      background: rgba(255,255,255,0.1);
+      color: #FFF;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-blue) 45%, var(--electric-blue) 100%);
+      color: #FFF;
+      padding: 100px 5% 90px 5%;
+      text-align: center;
+    }
+    .tag-national {
+      background-color: rgba(255, 215, 0, 0.18);
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin: 15px auto;
+      max-width: 980px;
+      line-height: 1.22;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      font-size: 1.12rem;
+      color: #F3F4F6;
+      max-width: 820px;
+      margin: 0 auto 35px auto;
+      font-weight: 500;
+    }
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #000;
+      padding: 15px 34px;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--gold-hover);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      border: 2px solid #FFF;
+      color: #FFF;
+      padding: 13px 32px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Métricas */
+    .stats-section {
+      background: var(--navy-dark);
+      color: #FFF;
+      padding: 45px 5%;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .stats-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+    .stat-card h3 {
+      font-size: 2.4rem;
+      color: var(--gold);
+      font-weight: 900;
+    }
+    .stat-card p {
+      font-size: 0.85rem;
+      color: #E5E7EB;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    /* Barra Social */
+    .social-bar {
+      background: var(--navy-dark);
+      color: #E5E7EB;
+      padding: 16px 5%;
+      text-align: center;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .social-buttons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .social-buttons a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s;
+    }
+    .social-buttons a svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    .social-buttons a:hover {
+      color: #FFF;
+    }
+
+    /* Servicios */
+    .services-section {
+      padding: 75px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: var(--navy-blue);
+      font-weight: 800;
+    }
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+    .service-card {
+      background: #FFF;
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--navy-blue);
+      transition: transform 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-top-color: var(--gold);
+    }
+    .service-card h3 {
+      color: var(--navy-blue);
+      font-size: 1.18rem;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* Misión y Visión */
+    .about-section {
+      padding: 75px 5%;
+      background: #FFF;
+    }
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+    .about-box {
+      background: var(--gray-bg);
+      padding: 35px;
+      border-radius: 8px;
+      border-left: 4px solid var(--gold);
+    }
+    .about-box h3 {
+      color: var(--navy-blue);
+      font-size: 1.38rem;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+    .about-box p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Catálogo */
+    .catalog-section {
+      padding: 75px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .catalog-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .btn-download {
+      display: inline-block;
+      background: var(--navy-blue);
+      color: #FFF;
+      padding: 13px 26px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 15px;
+      transition: background 0.3s;
+    }
+    .btn-download:hover {
+      background: var(--gold);
+      color: #000;
+    }
+    .iframe-box {
+      background: #FFF;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border: 1px solid #E5E7EB;
+      margin-top: 20px;
+    }
+
+    /* RSE */
+    .rse-section {
+      padding: 75px 5%;
+      background: var(--navy-dark);
+      color: #FFF;
+    }
+    .rse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 40px auto 0 auto;
+    }
+    .rse-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 30px;
+      border-radius: 8px;
+    }
+    .rse-card span {
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .rse-card h3 {
+      font-size: 1.2rem;
+      margin: 10px 0;
+      color: #FFF;
+    }
+    .rse-card p {
+      color: #E5E7EB;
+      font-size: 0.88rem;
+    }
+    .rse-link {
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 12px;
+    }
+    .rse-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contacto */
+    .contact-section {
+      padding: 75px 5%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .contact-card {
+      background: var(--gray-card);
+      padding: 45px;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border-top: 5px solid var(--gold);
+    }
+    .contact-card h2 {
+      color: var(--navy-blue);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .contact-card > p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+    .direct-contacts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+      padding: 18px;
+      background: var(--gray-bg);
+      border-radius: 6px;
+      border-left: 4px solid var(--navy-blue);
+    }
+    .contact-item {
+      font-size: 0.88rem;
+      color: var(--navy-blue);
+      font-weight: 700;
+    }
+    .contact-item span {
+      display: block;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+    .contact-item a {
+      color: var(--navy-blue);
+      text-decoration: none;
+    }
+    .contact-item a:hover {
+      color: var(--electric-blue);
+      text-decoration: underline;
+    }
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--navy-blue);
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #D1D5DB;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #FFF;
+      color: var(--text-dark);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--navy-blue);
+    }
+    .consent-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .consent-group input {
+      margin-top: 3px;
+      width: auto;
+    }
+    .consent-group button {
+      background: none;
+      border: none;
+      color: var(--navy-blue);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .btn-submit {
+      width: 100%;
+      background: var(--navy-blue);
+      color: #FFF;
+      padding: 16px;
+      border: none;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-submit:hover {
+      background: var(--gold);
+      color: #000;
+    }
+    .hp-field {
+      display: none !important;
+    }
+
+    /* Footer & Legal */
+    footer {
+      background: #040F1E;
+      color: #E5E7EB;
+      text-align: center;
+      padding: 40px 5%;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .matriz-info {
+      font-size: 0.8rem;
+      color: #9CA3AF;
+      margin-top: 8px;
+    }
+    .legal-links {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .legal-links button {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Cookie Banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #071D36;
+      color: #F3F4F6;
+      padding: 16px 5%;
+      border-top: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      z-index: 1100;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+      font-size: 0.84rem;
+    }
+    .cookie-banner.hidden {
+      display: none;
+    }
+    .cookie-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-cookie-accept {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .btn-cookie-decline {
+      background: transparent;
+      color: #E5E7EB;
+      border: 1px solid #6B7280;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    /* Modales Legales */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 1200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #FFF;
+      color: #1F2937;
+      max-width: 680px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 32px;
+      border-radius: 8px;
+      border-top: 5px solid var(--navy-blue);
+    }
+    .modal-box h3 {
+      color: var(--navy-blue);
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+    }
+    .modal-box p {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .modal-close {
+      margin-top: 16px;
+      background: var(--navy-blue);
+      color: #FFF;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Dark Mode */
+    @media (prefers-color-scheme: dark) {
+      body { background-color: #0B132B; color: #F3F4F6; }
+      .service-card, .about-section, .contact-card, .iframe-box, .modal-box { background-color: #111E38; border-color: #1E293B; color: #F3F4F6; }
+      .service-card h3, .about-box h3, .contact-card h2, .section-title h2, .modal-box h3 { color: #60A5FA; }
+      .service-card p, .about-box p, .contact-card > p, .modal-box p { color: #D1D5DB; }
+      .section-title p { color: #9CA3AF; }
+      .about-box, .direct-contacts { background-color: #071D36; }
+      .contact-item { color: #60A5FA; }
+      .contact-item span { color: #9CA3AF; }
+      .contact-item a, .consent-group button { color: #93C5FD; }
+      .form-group input, .form-group textarea { background-color: #0B132B; color: #FFFFFF; border-color: #334155; }
+      .form-group label { color: #60A5FA; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 14px; }
+      .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+      .hero h1 { font-size: 2rem; }
+      .contact-card { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP DINÁMICO -->
+  <a id="wa-float-link" href="https://wa.me/573219216097" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contacto directo por WhatsApp">
+    <svg viewBox="0 0 32 32" class="whatsapp-icon">
+      <path fill="#FFF" d="M16 2a13 13 0 0 0-11 19.8L3 29l7.3-1.9A13 13 0 1 0 16 2zm0 23.8a10.8 10.8 0 0 1-5.5-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.5A10.8 10.8 0 1 1 16 25.8zm5.9-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5.2-.7.4-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.4.1-.6s-.7-1.8-1-2.4c-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.7.1-1.1.5-.4.4-1.5 1.5-1.5 3.6s1.5 4.2 1.7 4.5c.2.3 3 4.6 7.3 6.4 1 .4 1.8.7 2.4.9 1 .3 2 .3 2.7.2.8-.1 2.5-1 2.8-2 .4-.9.4-1.7.3-1.8-.1-.2-.3-.3-.6-.4z"/>
+    </svg>
+  </a>
+
+  <!-- NAVBAR INSTITUCIONAL -->
+  <header class="navbar">
+    <a href="#inicio" class="logo-container">
+      <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo MILOR">
+        <polygon points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5" stroke="#FFD700" stroke-width="6" fill="none"/>
+        <path d="M30 65 V35 L50 50 L70 35 V65" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="50" r="6" fill="#FFD700"/>
+      </svg>
+      <div class="logo-text-group">
+        <span class="logo-title">MILOR</span>
+        <span id="brand-subtitle" class="logo-subtitle">COLOMBIA • FILIAL LATAM</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#inicio" data-i18n="nav_home">Inicio</a>
+      <a href="#servicios" data-i18n="nav_services">Servicios</a>
+      <a href="#nosotros" data-i18n="nav_about">Nosotros</a>
+      <a href="#catalogo" data-i18n="nav_catalog">Catálogo</a>
+      <a href="#rse" data-i18n="nav_rse">RSE</a>
+      <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+    </nav>
+
+    <div class="selectors">
+      <div class="switch-pill" role="group" aria-label="País / Region">
+        <button type="button" id="btn-co" class="switch-btn active" onclick="setRegion('CO')">🇨🇴 CO</button>
+        <button type="button" id="btn-mx" class="switch-btn" onclick="setRegion('MX')">🇲🇽 MX</button>
+      </div>
+      <div class="switch-pill" role="group" aria-label="Idioma / Language">
+        <button type="button" id="btn-es" class="switch-btn active" onclick="setLang('ES')">ES</button>
+        <button type="button" id="btn-en" class="switch-btn" onclick="setLang('EN')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="hero-container">
+        <span id="hero-tag" class="tag-national">PRIMERA FILIAL INTERNACIONAL • LATAM</span>
+        <h1 id="hero-title">Soluciones de Ingeniería, Biopolímeros e Infraestructura en Colombia</h1>
+        <p id="hero-desc">Hub estratégico de Grupo MILOR para Sudamérica. Transferencia tecnológica de la casa matriz mexicana adaptada a los requerimientos de la industria y la obra civil colombiana.</p>
+        <div class="cta-actions">
+          <a href="#catalogo" id="cta-catalog" class="btn-primary">Ver Catálogo Técnico</a>
+          <a href="#contacto" id="cta-contact" class="btn-secondary">Contactar Filial Colombia</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3 id="stat1-val">1ª Filial</h3>
+          <p id="stat1-lbl">Expansión Estratégica LATAM</p>
+        </div>
+        <div class="stat-card">
+          <h3>+500 km</h3>
+          <p id="stat2-lbl">Respaldo de Conducción Ejecutada</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="stat3-val">+12 Años</h3>
+          <p id="stat3-lbl">Experiencia del Grupo Matriz</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="stat4-val">Binacional</h3>
+          <p id="stat4-lbl">Operación Integrada MX - CO</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE REDES SOCIALES -->
+    <section class="social-bar">
+      <span id="social-label">Canales Oficiales Colombia & Grupo:</span>
+      <div id="social-links" class="social-buttons"></div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="services-section">
+      <div class="section-title">
+        <h2 id="srv-title">Líneas Estratégicas y Soluciones de Ingeniería</h2>
+        <p id="srv-sub">Innovación tecnológica en biopolímeros, tuberías de alta especificación y consultoría técnica.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3 id="srv1-t">🧬 Biopolímeros & Polímeros Avanzados</h3>
+          <p id="srv1-d">Suministro especializado de biopolímeros y soluciones de resinas sintéticas de alta resistencia para proyectos sostenibles de obra civil.</p>
+        </div>
+        <div class="service-card">
+          <h3 id="srv2-t">🚰 Sistemas de Tuberías Industriales</h3>
+          <p id="srv2-d">Comercialización y gestión técnica de redes hidráulicas, sanitarias e infraestructura de conducción de gran escala para el sector público y privado.</p>
+        </div>
+        <div class="service-card">
+          <h3 id="srv3-t">🏗️ Gestión & Gerencia de Proyectos</h3>
+          <p id="srv3-d">Acompañamiento integral, planificación estratégica y supervisión operativa de obras pesadas y desarrollos de infraestructura.</p>
+        </div>
+        <div class="service-card">
+          <h3 id="srv4-t">⚡ Infraestructura Eléctrica & Suministros</h3>
+          <p id="srv4-d">Distribución de aisladores de porcelana, herrajes de alta potencia y equipamiento especializado respaldado por especificaciones internacionales.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="about-section">
+      <div class="about-container">
+        <div class="about-box">
+          <h3 id="mission-t">🎯 Misión Filial Colombia</h3>
+          <p id="mission-d">Posicionar a MILOR como el aliado estratégico preferido para la provisión de biopolímeros, sistemas de conducción y gerencia de obra civil, garantizando estándares internacionales de calidad y sostenibilidad tecnológica.</p>
+        </div>
+        <div class="about-box">
+          <h3 id="vision-t">👁️ Visión Filial & Expansión LATAM</h3>
+          <p id="vision-d">Consolidar nuestra operación como el hub operativo y técnico líder de MILOR en la región, escalando soluciones de infraestructura resilientes para el año 2030.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="catalog-section">
+      <div class="catalog-header">
+        <div class="section-title">
+          <h2 id="cat-title">Catálogo Comercial & Técnico 2026</h2>
+          <p id="cat-sub">Consulte nuestro portafolio de aisladores, biopolímeros y equipamiento técnico oficial.</p>
+        </div>
+        <a href="https://drive.google.com/file/d/1cbvyztUjPfqpzT1CJfhwLe5qxH6lpw7P/view?usp=sharing" target="_blank" rel="noopener noreferrer" id="cat-btn" class="btn-download">
+          📥 Descargar Catálogo PDF Completo
+        </a>
+      </div>
+      <div class="iframe-box">
+        <iframe src="https://drive.google.com/file/d/1cbvyztUjPfqpzT1CJfhwLe5qxH6lpw7P/preview" width="100%" height="700" loading="lazy" title="Catálogo MILOR 2026">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- RSE -->
+    <section id="rse" class="rse-section">
+      <div class="section-title" style="color: #FFF;">
+        <h2 id="rse-title" style="color: #FFF;">Responsabilidad Social Empresarial Binacional</h2>
+        <p id="rse-sub" style="color: #E5E7EB;">Impulsando la cultura, el arte transformador y los lazos entre México y Colombia.</p>
+        <div style="margin-top: 20px;">
+          <a href="https://drive.google.com/file/d/1JRbtQC7NbIuRXLca-Vl6NMNo6EiQY-6v/view?usp=sharing" target="_blank" rel="noopener noreferrer" id="rse-pdf-btn" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
+            📄 Ver Documento Oficial de RSE (PDF)
+          </a>
+        </div>
+      </div>
+      <div class="rse-grid">
+        <div class="rse-card">
+          <span id="rse1-tag">Arte Binacional MX-CO</span>
+          <h3 id="rse1-t">Sor Juana Inés de la Cruz en Bogotá</h3>
+          <p id="rse1-d">Patrocinio y gestión cultural en la develación del retrato oficial de Sor Juana Inés de la Cruz por el artista Julián David López Trejo en la Embajada de México en Bogotá.</p>
+          <a href="https://drive.google.com/file/d/1JRbtQC7NbIuRXLca-Vl6NMNo6EiQY-6v/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="rse-link" data-i18n="rse_more">Ver detalles en PDF →</a>
+        </div>
+        <div class="rse-card">
+          <span id="rse2-tag">Danza & Cultura LATAM</span>
+          <h3 id="rse2-t">Conde Dance Company</h3>
+          <p id="rse2-d">Fomento a intercambios culturales de jóvenes talentos en programas de alto rendimiento de danza a nivel binacional.</p>
+          <a href="https://drive.google.com/file/d/1JRbtQC7NbIuRXLca-Vl6NMNo6EiQY-6v/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="rse-link" data-i18n="rse_more">Ver detalles en PDF →</a>
+        </div>
+        <div class="rse-card">
+          <span id="rse3-tag">Deporte & Transformación</span>
+          <h3 id="rse3-t">Fomento Deportivo Juvenil</h3>
+          <p id="rse3-d">Apoyo a competencias de alto rendimiento y disciplinas deportivas como motor social en comunidades vulnerables.</p>
+          <a href="https://drive.google.com/file/d/1JRbtQC7NbIuRXLca-Vl6NMNo6EiQY-6v/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="rse-link" data-i18n="rse_more">Ver detalles en PDF →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact-section">
+      <div class="contact-card">
+        <h2 id="contact-title">Contacto Comercial Filial Colombia</h2>
+        <p id="contact-sub">Atención directa para cotizaciones de tuberías, biopolímeros y gerencia de proyectos.</p>
+
+        <div id="direct-contacts" class="direct-contacts"></div>
+
+        <form id="milor-form" action="https://formsubmit.co/2021.milor@gmail.com" method="POST">
+          <input type="hidden" name="_captcha" value="true">
+          <input type="hidden" id="form-subject" name="_subject" value="Nueva consulta desde la web MILOR (CO)">
+          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form-group">
+            <label for="nombre" id="lbl-nombre">Nombre Completo / Empresa</label>
+            <input type="text" id="nombre" name="Nombre" placeholder="Ej. Constructora Andina S.A.S." maxlength="120" required>
+          </div>
+
+          <div class="form-group">
+            <label for="correo" id="lbl-correo">Correo Electrónico</label>
+            <input type="email" id="correo" name="Correo" placeholder="contacto@empresa.co" maxlength="140" required>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono" id="lbl-telefono">Teléfono / WhatsApp</label>
+            <input type="tel" id="telefono" name="Telefono" placeholder="+57 321 921 6097" maxlength="40" required>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje" id="lbl-mensaje">Detalle del Requerimiento u Obra</label>
+            <textarea id="mensaje" name="Mensaje" rows="4" placeholder="Especificaciones del proyecto, biopolímeros, tuberías o licitaciones..." maxlength="2000" required></textarea>
+          </div>
+
+          <div class="consent-group">
+            <input type="checkbox" id="consent" required>
+            <label for="consent">
+              <span id="lbl-consent">Acepto la</span>
+              <button type="button" onclick="openModal('privacy')">Política de Privacidad</button>
+              <span id="lbl-consent-and">y los</span>
+              <button type="button" onclick="openModal('terms')">Términos y Condiciones</button>.
+            </label>
+          </div>
+
+          <button type="submit" id="btn-submit" class="btn-submit">Enviar Requerimiento</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p id="footer-main"><strong>MILOR</strong> &copy; 2026 — Ingeniería, Biopolímeros e Infraestructura.</p>
+    <p id="footer-sub" class="matriz-info">Operación Colombia • Sede Matriz: Texcoco, Estado de México.</p>
+    <div class="legal-links">
+      <button type="button" onclick="openModal('privacy')">Política de Privacidad</button>
+      <button type="button" onclick="openModal('terms')">Términos y Condiciones</button>
+    </div>
+  </footer>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookie-banner" class="cookie-banner hidden" role="region" aria-label="Aviso de cookies">
+    <p id="cookie-text">Utilizamos almacenamiento local esencial para recordar tu preferencia de país e idioma sin rastreadores invasivos.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn-cookie-decline" onclick="setCookieConsent('essential')" id="cookie-decline">Solo esenciales</button>
+      <button type="button" class="btn-cookie-accept" onclick="setCookieConsent('all')" id="cookie-accept">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- MODAL LEGAL -->
+  <div id="legal-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title">Aviso Legal</h3>
+      <div id="modal-body"></div>
+      <button type="button" class="modal-close" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      CO: {
+        wa: "573219216097",
+        waDisplay: "+57 321 921 6097",
+        location: "Colombia",
+        ig: "https://www.instagram.com/milorcolombia2026/",
+        igHandle: "@milorcolombia2026",
+        fb: "https://www.facebook.com/people/Milorcolombia2026/61593377231170/",
+        fbLabel: "Facebook Colombia"
+      },
+      MX: {
+        wa: "525951018365",
+        waDisplay: "+52 595 101 8365",
+        location: "Texcoco, Estado de México",
+        ig: "https://www.instagram.com/milor_mx/",
+        igHandle: "@milor_mx",
+        fb: "https://www.facebook.com/p/Milor-Mx-61576844482856/",
+        fbLabel: "Facebook México"
+      }
+    };
+
+    const I18N = {
+      ES: {
+        langAttr: "es",
+        nav_home: "Inicio", nav_services: "Servicios", nav_about: "Nosotros", nav_catalog: "Catálogo", nav_rse: "RSE", nav_contact: "Contacto",
+        brand_co: "COLOMBIA • FILIAL LATAM", brand_mx: "MÉXICO • SEDE MATRIZ",
+        hero_tag_co: "PRIMERA FILIAL INTERNACIONAL • LATAM",
+        hero_tag_mx: "SEDE MATRIZ • TEXCOCO, ESTADO DE MÉXICO",
+        hero_title_co: "Soluciones de Ingeniería, Biopolímeros e Infraestructura en Colombia",
+        hero_title_mx: "Soluciones de Ingeniería, Biopolímeros e Infraestructura en México",
+        hero_desc_co: "Hub estratégico de Grupo MILOR para Sudamérica. Transferencia tecnológica de la casa matriz mexicana adaptada a los requerimientos de la industria y la obra civil colombiana.",
+        hero_desc_mx: "Casa matriz de Grupo MILOR con más de 12 años de experiencia en biopolímeros avanzados, sistemas de conducción hidráulica, obra civil e infraestructura eléctrica.",
+        cta_catalog: "Ver Catálogo Técnico",
+        cta_contact_co: "Contactar Filial Colombia",
+        cta_contact_mx: "Contactar Sede México",
+        stat1_val_co: "1ª Filial", stat1_lbl_co: "Expansión Estratégica LATAM",
+        stat1_val_mx: "Texcoco", stat1_lbl_mx: "Casa Matriz Estado de México",
+        stat2_lbl: "Respaldo de Conducción Ejecutada",
+        stat3_val: "+12 Años", stat3_lbl: "Experiencia del Grupo Matriz",
+        stat4_val: "Binacional", stat4_lbl: "Operación Integrada MX - CO",
+        social_label: "Canales Oficiales:",
+        srv_title: "Líneas Estratégicas y Soluciones de Ingeniería",
+        srv_sub: "Innovación tecnológica en biopolímeros, tuberías de alta especificación y consultoría técnica.",
+        srv1_t: "🧬 Biopolímeros & Polímeros Avanzados",
+        srv1_d: "Suministro especializado de biopolímeros y soluciones de resinas sintéticas de alta resistencia para proyectos sostenibles de obra civil.",
+        srv2_t: "🚰 Sistemas de Tuberías Industriales",
+        srv2_d: "Comercialización y gestión técnica de redes hidráulicas, sanitarias e infraestructura de conducción de gran escala para el sector público y privado.",
+        srv3_t: "🏗️ Gestión & Gerencia de Proyectos",
+        srv3_d: "Acompañamiento integral, planificación estratégica y supervisión operativa de obras pesadas y desarrollos de infraestructura.",
+        srv4_t: "⚡ Infraestructura Eléctrica & Suministros",
+        srv4_d: "Distribución de aisladores de porcelana, herrajes de alta potencia y equipamiento especializado respaldado por especificaciones internacionales.",
+        mission_t: "🎯 Misión Corporativa",
+        mission_d: "Posicionar a MILOR como el aliado estratégico preferido para la provisión de biopolímeros, sistemas de conducción y gerencia de obra civil, garantizando estándares internacionales de calidad y sostenibilidad tecnológica.",
+        vision_t: "👁️ Visión & Expansión LATAM",
+        vision_d: "Consolidar nuestra operación binacional como referente técnico y logístico en Latinoamérica, escalando soluciones de infraestructura resilientes para el año 2030.",
+        cat_title: "Catálogo Comercial & Técnico 2026",
+        cat_sub: "Consulte nuestro portafolio de aisladores, biopolímeros y equipamiento técnico oficial.",
+        cat_btn: "📥 Descargar Catálogo PDF Completo",
+        rse_title: "Responsabilidad Social Empresarial Binacional",
+        rse_sub: "Impulsando la cultura, el arte transformador y los lazos entre México y Colombia.",
+        rse_pdf_btn: "📄 Ver Documento Oficial de RSE (PDF)",
+        rse_more: "Ver detalles en PDF →",
+        rse1_tag: "Arte Binacional MX-CO", rse1_t: "Sor Juana Inés de la Cruz en Bogotá",
+        rse1_d: "Patrocinio y gestión cultural en la develación del retrato oficial de Sor Juana Inés de la Cruz por el artista Julián David López Trejo en la Embajada de México en Bogotá.",
+        rse2_tag: "Danza & Cultura LATAM", rse2_t: "Conde Dance Company",
+        rse2_d: "Fomento a intercambios culturales de jóvenes talentos en programas de alto rendimiento de danza a nivel binacional.",
+        rse3_tag: "Deporte & Transformación", rse3_t: "Fomento Deportivo Juvenil",
+        rse3_d: "Apoyo a competencias de alto rendimiento y disciplinas deportivas como motor social en comunidades vulnerables.",
+        contact_title_co: "Contacto Comercial Filial Colombia",
+        contact_title_mx: "Contacto Comercial Sede México",
+        contact_sub: "Atención directa para cotizaciones de tuberías, biopolímeros y gerencia de proyectos.",
+        lbl_wa: "WhatsApp Directo", lbl_addr: "Sede / Cobertura", lbl_email: "Correo Corporativo",
+        lbl_nombre: "Nombre Completo / Empresa", ph_nombre: "Ej. Constructora Andina S.A.S.",
+        lbl_correo: "Correo Electrónico", ph_correo: "contacto@empresa.co",
+        lbl_telefono: "Teléfono / WhatsApp", lbl_mensaje: "Detalle del Requerimiento u Obra",
+        ph_mensaje: "Especificaciones del proyecto, biopolímeros, tuberías o licitaciones...",
+        lbl_consent: "Acepto la", lbl_consent_and: "y los",
+        btn_submit: "Enviar Requerimiento",
+        footer_main: "<strong>MILOR</strong> &copy; 2026 — Ingeniería, Biopolímeros e Infraestructura.",
+        footer_sub: "Operación Colombia • Sede Matriz: Texcoco, Estado de México.",
+        cookie_text: "Usamos almacenamiento local esencial para guardar tu país e idioma sin rastreadores invasivos.",
+        cookie_decline: "Solo esenciales", cookie_accept: "Aceptar"
+      },
+      EN: {
+        langAttr: "en",
+        nav_home: "Home", nav_services: "Services", nav_about: "About", nav_catalog: "Catalog", nav_rse: "CSR", nav_contact: "Contact",
+        brand_co: "COLOMBIA • LATAM BRANCH", brand_mx: "MEXICO • HEADQUARTERS",
+        hero_tag_co: "FIRST INTERNATIONAL BRANCH • LATAM",
+        hero_tag_mx: "HEADQUARTERS • TEXCOCO, STATE OF MEXICO",
+        hero_title_co: "Engineering, Biopolymers & Infrastructure Solutions in Colombia",
+        hero_title_mx: "Engineering, Biopolymers & Infrastructure Solutions in Mexico",
+        hero_desc_co: "MILOR Group strategic hub for South America. Technology transfer from our Mexican headquarters adapted to Colombian industrial and civil works requirements.",
+        hero_desc_mx: "MILOR Group headquarters with 12+ years of experience in advanced biopolymers, hydraulic pipeline systems, civil engineering, and electrical infrastructure.",
+        cta_catalog: "View Technical Catalog",
+        cta_contact_co: "Contact Colombia Branch",
+        cta_contact_mx: "Contact Mexico HQ",
+        stat1_val_co: "1st Branch", stat1_lbl_co: "LATAM Strategic Expansion",
+        stat1_val_mx: "Texcoco", stat1_lbl_mx: "State of Mexico Headquarters",
+        stat2_lbl: "Executed Pipeline Backing",
+        stat3_val: "12+ Years", stat3_lbl: "Parent Group Experience",
+        stat4_val: "Binational", stat4_lbl: "Integrated MX - CO Operation",
+        social_label: "Official Channels:",
+        srv_title: "Strategic Lines & Engineering Solutions",
+        srv_sub: "Technological innovation in biopolymers, high-spec piping systems, and technical consulting.",
+        srv1_t: "🧬 Biopolymers & Advanced Polymers",
+        srv1_d: "Specialized supply of biopolymers and high-strength synthetic resin solutions for sustainable civil engineering projects.",
+        srv2_t: "🚰 Industrial Piping Systems",
+        srv2_d: "Commercialization and technical management of hydraulic, sanitary, and large-scale conveyance infrastructure for public and private sectors.",
+        srv3_t: "🏗️ Project Management & Execution",
+        srv3_d: "End-to-end support, strategic planning, and operational supervision for heavy civil works and infrastructure developments.",
+        srv4_t: "⚡ Electrical Infrastructure & Supplies",
+        srv4_d: "Distribution of porcelain insulators, high-voltage hardware, and specialized equipment backed by international specifications.",
+        mission_t: "🎯 Corporate Mission",
+        mission_d: "Position MILOR as the preferred strategic partner for biopolymers, conveyance systems, and civil works management, ensuring international quality and sustainability standards.",
+        vision_t: "👁️ Vision & LATAM Expansion",
+        vision_d: "Consolidate our binational operation as a leading technical and logistics hub in Latin America, scaling resilient infrastructure solutions by 2030.",
+        cat_title: "2026 Commercial & Technical Catalog",
+        cat_sub: "Explore our official portfolio of insulators, biopolymers, and technical equipment.",
+        cat_btn: "📥 Download Full PDF Catalog",
+        rse_title: "Binational Corporate Social Responsibility",
+        rse_sub: "Promoting culture, transformative art, and ties between Mexico and Colombia.",
+        rse_pdf_btn: "📄 View Official CSR Document (PDF)",
+        rse_more: "See details in PDF →",
+        rse1_tag: "MX-CO Binational Art", rse1_t: "Sor Juana Inés de la Cruz in Bogotá",
+        rse1_d: "Cultural sponsorship and management for the unveiling of the official portrait of Sor Juana Inés de la Cruz by artist Julián David López Trejo at the Embassy of Mexico in Bogotá.",
+        rse2_tag: "LATAM Dance & Culture", rse2_t: "Conde Dance Company",
+        rse2_d: "Promoting binational cultural exchanges for young talent in high-performance dance programs.",
+        rse3_tag: "Sports & Social Impact", rse3_t: "Youth Sports Development",
+        rse3_d: "Supporting high-performance competitions and sports disciplines as a social driver in underserved communities.",
+        contact_title_co: "Commercial Contact — Colombia Branch",
+        contact_title_mx: "Commercial Contact — Mexico Headquarters",
+        contact_sub: "Direct assistance for quotes on piping, biopolymers, and project management.",
+        lbl_wa: "Direct WhatsApp", lbl_addr: "Location / Coverage", lbl_email: "Corporate Email",
+        lbl_nombre: "Full Name / Company", ph_nombre: "e.g. Constructora Andina S.A.S.",
+        lbl_correo: "Email Address", ph_correo: "contact@company.com",
+        lbl_telefono: "Phone / WhatsApp", lbl_mensaje: "Project or Requirement Details",
+        ph_mensaje: "Project specifications, biopolymers, piping systems, or tenders...",
+        lbl_consent: "I accept the", lbl_consent_and: "and",
+        btn_submit: "Send Inquiry",
+        footer_main: "<strong>MILOR</strong> &copy; 2026 — Engineering, Biopolymers & Infrastructure.",
+        footer_sub: "Colombia Operation • Headquarters: Texcoco, State of Mexico.",
+        cookie_text: "We use essential local storage to remember your country and language choice without invasive trackers.",
+        cookie_decline: "Essential only", cookie_accept: "Accept"
+      }
+    };
+
+    let currentRegion = "CO";
+    let currentLang = "ES";
+
+    function detectInitialPreferences() {
+      const savedRegion = localStorage.getItem("milor_region");
+      const savedLang = localStorage.getItem("milor_lang");
+      if (savedRegion === "CO" || savedRegion === "MX") {
+        currentRegion = savedRegion;
+      } else {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        if (tz.includes("Mexico")) currentRegion = "MX";
+        else currentRegion = "CO";
+      }
+
+      if (savedLang === "ES" || savedLang === "EN") {
+        currentLang = savedLang;
+      } else {
+        const navLang = (navigator.language || "es").toLowerCase();
+        currentLang = navLang.startsWith("en") ? "EN" : "ES";
+      }
+    }
+
+    function setRegion(reg) {
+      currentRegion = reg;
+      localStorage.setItem("milor_region", reg);
+      renderUI();
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("milor_lang", lang);
+      renderUI();
+    }
+
+    function renderUI() {
+      const t = I18N[currentLang];
+      const r = CONFIG[currentRegion];
+      const isCO = currentRegion === "CO";
+
+      document.documentElement.lang = t.langAttr;
+      document.getElementById("btn-co").classList.toggle("active", isCO);
+      document.getElementById("btn-mx").classList.toggle("active", !isCO);
+      document.getElementById("btn-es").classList.toggle("active", currentLang === "ES");
+      document.getElementById("btn-en").classList.toggle("active", currentLang === "EN");
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+      document.getElementById("brand-subtitle").textContent = isCO ? t.brand_co : t.brand_mx;
+      document.getElementById("hero-tag").textContent = isCO ? t.hero_tag_co : t.hero_tag_mx;
+      document.getElementById("hero-title").textContent = isCO ? t.hero_title_co : t.hero_title_mx;
+      document.getElementById("hero-desc").textContent = isCO ? t.hero_desc_co : t.hero_desc_mx;
+      document.getElementById("cta-catalog").textContent = t.cta_catalog;
+      document.getElementById("cta-contact").textContent = isCO ? t.cta_contact_co : t.cta_contact_mx;
+
+      document.getElementById("stat1-val").textContent = isCO ? t.stat1_val_co : t.stat1_val_mx;
+      document.getElementById("stat1-lbl").textContent = isCO ? t.stat1_lbl_co : t.stat1_lbl_mx;
+      document.getElementById("stat2-lbl").textContent = t.stat2_lbl;
+      document.getElementById("stat3-val").textContent = t.stat3_val;
+      document.getElementById("stat3-lbl").textContent = t.stat3_lbl;
+      document.getElementById("stat4-val").textContent = t.stat4_val;
+      document.getElementById("stat4-lbl").textContent = t.stat4_lbl;
+
+      document.getElementById("social-label").textContent = t.social_label;
+      document.getElementById("social-links").innerHTML = `
+        <a href="${r.ig}" target="_blank" rel="noopener noreferrer">Instagram ${r.igHandle}</a>
+        <a href="${r.fb}" target="_blank" rel="noopener noreferrer">${r.fbLabel}</a>
+        <a href="https://www.instagram.com/milor_mx/" target="_blank" rel="noopener noreferrer">Matriz @milor_mx</a>
+      `;
+
+      document.getElementById("srv-title").textContent = t.srv_title;
+      document.getElementById("srv-sub").textContent = t.srv_sub;
+      document.getElementById("srv1-t").textContent = t.srv1_t;
+      document.getElementById("srv1-d").textContent = t.srv1_d;
+      document.getElementById("srv2-t").textContent = t.srv2_t;
+      document.getElementById("srv2-d").textContent = t.srv2_d;
+      document.getElementById("srv3-t").textContent = t.srv3_t;
+      document.getElementById("srv3-d").textContent = t.srv3_d;
+      document.getElementById("srv4-t").textContent = t.srv4_t;
+      document.getElementById("srv4-d").textContent = t.srv4_d;
+
+      document.getElementById("mission-t").textContent = t.mission_t;
+      document.getElementById("mission-d").textContent = t.mission_d;
+      document.getElementById("vision-t").textContent = t.vision_t;
+      document.getElementById("vision-d").textContent = t.vision_d;
+
+      document.getElementById("cat-title").textContent = t.cat_title;
+      document.getElementById("cat-sub").textContent = t.cat_sub;
+      document.getElementById("cat-btn").textContent = t.cat_btn;
+
+      document.getElementById("rse-title").textContent = t.rse_title;
+      document.getElementById("rse-sub").textContent = t.rse_sub;
+      document.getElementById("rse-pdf-btn").textContent = t.rse_pdf_btn;
+      document.getElementById("rse1-tag").textContent = t.rse1_tag;
+      document.getElementById("rse1-t").textContent = t.rse1_t;
+      document.getElementById("rse1-d").textContent = t.rse1_d;
+      document.getElementById("rse2-tag").textContent = t.rse2_tag;
+      document.getElementById("rse2-t").textContent = t.rse2_t;
+      document.getElementById("rse2-d").textContent = t.rse2_d;
+      document.getElementById("rse3-tag").textContent = t.rse3_tag;
+      document.getElementById("rse3-t").textContent = t.rse3_t;
+      document.getElementById("rse3-d").textContent = t.rse3_d;
+
+      document.getElementById("contact-title").textContent = isCO ? t.contact_title_co : t.contact_title_mx;
+      document.getElementById("contact-sub").textContent = t.contact_sub;
+      document.getElementById("form-subject").value = `Nueva consulta desde la web MILOR (${currentRegion} - ${currentLang})`;
+
+      document.getElementById("direct-contacts").innerHTML = `
+        <div class="contact-item">
+          <span>${t.lbl_wa}:</span>
+          <a href="https://wa.me/${r.wa}" target="_blank" rel="noopener noreferrer">${r.waDisplay}</a>
+        </div>
+        <div class="contact-item">
+          <span>${t.lbl_addr}:</span>
+          ${r.location}
+        </div>
+        <div class="contact-item">
+          <span>${t.lbl_email}:</span>
+          <a href="mailto:2021.milor@gmail.com">2021.milor@gmail.com</a>
+        </div>
+      `;
+
+      const waMsg = encodeURIComponent(
+        currentLang === "ES"
+          ? `Hola MILOR (${r.location}), quisiera información técnica y comercial.`
+          : `Hello MILOR (${r.location}), I would like technical and commercial information.`
+      );
+      document.getElementById("wa-float-link").href = `https://wa.me/${r.wa}?text=${waMsg}`;
+
+      document.getElementById("lbl-nombre").textContent = t.lbl_nombre;
+      document.getElementById("nombre").placeholder = t.ph_nombre;
+      document.getElementById("lbl-correo").textContent = t.lbl_correo;
+      document.getElementById("correo").placeholder = t.ph_correo;
+      document.getElementById("lbl-telefono").textContent = t.lbl_telefono;
+      document.getElementById("telefono").placeholder = r.waDisplay;
+      document.getElementById("lbl-mensaje").textContent = t.lbl_mensaje;
+      document.getElementById("mensaje").placeholder = t.ph_mensaje;
+      document.getElementById("lbl-consent").textContent = t.lbl_consent;
+      document.getElementById("lbl-consent-and").textContent = t.lbl_consent_and;
+      document.getElementById("btn-submit").textContent = t.btn_submit;
+
+      document.getElementById("footer-main").innerHTML = t.footer_main;
+      document.getElementById("footer-sub").textContent = t.footer_sub;
+      document.getElementById("cookie-text").textContent = t.cookie_text;
+      document.getElementById("cookie-decline").textContent = t.cookie_decline;
+      document.getElementById("cookie-accept").textContent = t.cookie_accept;
+    }
+
+    function setCookieConsent(choice) {
+      localStorage.setItem("milor_cookie_consent", choice);
+      document.getElementById("cookie-banner").classList.add("hidden");
+    }
+
+    function openModal(type) {
+      const modal = document.getElementById("legal-modal");
+      const title = document.getElementById("modal-title");
+      const body = document.getElementById("modal-body");
+
+      if (type === "privacy") {
+        title.textContent = currentLang === "ES" ? "Política de Privacidad y Datos" : "Privacy & Data Policy";
+        body.innerHTML = currentLang === "ES"
+          ? "<p>MILOR trata los datos ingresados en el formulario de contacto únicamente para responder solicitudes comerciales y técnicas en Colombia y México.</p><p>No instalamos scripts de grabación de teclas ni compartimos información con terceros no autorizados.</p>"
+          : "<p>MILOR processes contact form data solely to respond to commercial and technical inquiries across Colombia and Mexico.</p><p>No keystroke recording scripts are used and personal data is not sold or shared with unauthorized third parties.</p>";
+      } else {
+        title.textContent = currentLang === "ES" ? "Términos y Condiciones" : "Terms & Conditions";
+        body.innerHTML = currentLang === "ES"
+          ? "<p>La información técnica, catálogos y especificaciones presentados en este sitio tienen carácter informativo y están sujetos a validación de ingeniería y disponibilidad comercial.</p><p>Operación en Colombia y Sede Matriz en Texcoco, Estado de México.</p>"
+          : "<p>Technical information, catalogs, and specifications on this website are provided for informational purposes and remain subject to engineering review and commercial availability.</p><p>Operations in Colombia and Headquarters in Texcoco, State of Mexico.</p>";
+      }
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("legal-modal").classList.remove("open");
+    }
+
+    document.getElementById("milor-form").addEventListener("submit", function (e) {
+      const honey = this.querySelector('input[name="_honey"]').value;
+      if (honey) {
+        e.preventDefault();
+        return false;
+      }
+      const nombre = document.getElementById("nombre").value.trim();
+      const mensaje = document.getElementById("mensaje").value.trim();
+      if (nombre.length < 2 || mensaje.length < 5) {
+        e.preventDefault();
+        alert(currentLang === "ES" ? "Por favor completa tu nombre y el detalle del requerimiento." : "Please complete your name and requirement details.");
+        return false;
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      detectInitialPreferences();
+      renderUI();
+      if (!localStorage.getItem("milor_cookie_consent")) {
+        document.getElementById("cookie-banner").classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
