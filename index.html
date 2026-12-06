@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <!-- =====================================================================
+       1. METADATOS, SEGURIDAD Y FAVICON ORIGINAL
+       Aquí se configura el título, SEO, seguridad y los íconos del repositorio.
+       ===================================================================== -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MILOR | Ingeniería, Biopolímeros e Infraestructura (Colombia & México)</title>
@@ -10,20 +14,26 @@
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://drive.google.com; form-action https://formsubmit.co; connect-src 'self';" />
 
-  <!-- Open Graph / Vista Previa en WhatsApp y Redes -->
+  <!-- Vista previa al compartir en WhatsApp, LinkedIn y Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="MILOR | Ingeniería, Biopolímeros e Infraestructura" />
-  <meta property="og:description" content="Operación binacional México - Colombia. Especialistas en biopolímeros, redes hidráulicas, obra civil e infraestructura eléctrica." />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:description" content="Operación binacional México - Colombia. Biopolímeros, redes hidráulicas, obra civil e infraestructura eléctrica." />
+  <meta property="og:image" content="https://milormx.com/LogoMilor.png" />
 
-  <!-- Favicon SVG Corporativo Integrado -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230F3D6C'/%3E%3Cpolygon points='50,10 85,30 85,70 50,90 15,70 15,30' stroke='%23FFD700' stroke-width='6' fill='none'/%3E%3Cpath d='M32 64 V36 L50 50 L68 36 V64' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <!-- Favicon y logo de pantalla de inicio conectados a los archivos reales del repo -->
+  <link rel="icon" type="image/svg+xml" href="./favicon_milor.svg" />
+  <link rel="apple-touch-icon" href="./LogoMilor.png" />
 
+  <!-- Tipografía corporativa Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
+    /* =====================================================================
+       2. VARIABLES DE COLOR Y ESTILOS BASE
+       Modifica aquí los colores institucionales si deseas ajustar la paleta.
+       ===================================================================== */
     :root {
       --navy-blue: #0F3D6C;
       --navy-dark: #071D36;
@@ -52,44 +62,62 @@
       background-color: var(--gray-bg);
       color: var(--text-dark);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    /* Botón Flotante WhatsApp */
+    /* =====================================================================
+       3. BOTÓN FLOTANTE DE WHATSAPP ANIMADO Y SIEMPRE VISIBLE
+       Incluye animación de pulso continuo y etiqueta visible en escritorio/móvil.
+       ===================================================================== */
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.75); transform: scale(1); }
+      50% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); transform: scale(1.06); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); transform: scale(1); }
+    }
+
     .whatsapp-float {
       position: fixed;
-      width: 60px;
-      height: 60px;
-      bottom: 25px;
-      right: 25px;
-      background-color: #25D366;
-      border-radius: 50%;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-      z-index: 950;
-      display: flex;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #FFFFFF;
+      border-radius: 50px;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      z-index: 9999;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      transition: transform 0.3s ease;
+      gap: 10px;
+      border: 2px solid #FFFFFF;
+      animation: waPulse 2.2s infinite ease-in-out;
+      transition: transform 0.25s ease;
     }
     .whatsapp-float:hover {
-      transform: scale(1.1);
+      transform: scale(1.08);
+      animation: none;
     }
     .whatsapp-icon {
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
     }
 
-    /* Navbar */
+    /* =====================================================================
+       4. BARRA DE NAVEGACIÓN SUPERIOR (LOGO REAL + MENÚ + BOTÓN TIENDA)
+       ===================================================================== */
     .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 5%;
+      padding: 0.85rem 5%;
       background-color: var(--navy-blue);
       position: sticky;
       top: 0;
       z-index: 900;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.28);
+      gap: 14px;
       flex-wrap: wrap;
     }
     .logo-container {
@@ -98,43 +126,61 @@
       gap: 12px;
       text-decoration: none;
     }
-    .logo-svg {
-      width: 42px;
-      height: 42px;
-    }
-    .logo-text-group {
-      display: flex;
-      flex-direction: column;
-    }
-    .logo-title {
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: #FFFFFF;
-      letter-spacing: 2.5px;
-      line-height: 1;
+    .logo-img {
+      height: 50px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
     }
     .logo-subtitle {
       color: var(--gold);
-      font-size: 0.65rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-top: 3px;
+      display: block;
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
     .nav-links a {
       color: #FFFFFF;
       text-decoration: none;
-      margin: 0 9px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: color 0.3s;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: color 0.25s;
       text-transform: uppercase;
     }
     .nav-links a:hover {
       color: var(--gold);
     }
 
+    /* Botón destacado hacia la tienda milormx.store en el menú */
+    .nav-store-btn {
+      background: var(--gold);
+      color: #071D36 !important;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-weight: 900 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 10px rgba(255,215,0,0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .nav-store-btn:hover {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Selectores de País (CO/MX) e Idioma (ES/EN) */
     .selectors {
       display: flex;
       gap: 8px;
@@ -143,7 +189,7 @@
     .switch-pill {
       display: inline-flex;
       background: var(--navy-dark);
-      border: 1px solid rgba(255,215,0,0.45);
+      border: 1px solid rgba(255,215,0,0.5);
       border-radius: 6px;
       overflow: hidden;
     }
@@ -151,8 +197,8 @@
       background: transparent;
       color: #E5E7EB;
       border: none;
-      padding: 6px 10px;
-      font-weight: 700;
+      padding: 6px 12px;
+      font-weight: 800;
       cursor: pointer;
       font-size: 0.78rem;
       transition: all 0.2s ease;
@@ -162,15 +208,17 @@
       color: #071D36;
     }
     .switch-btn:hover:not(.active) {
-      background: rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.12);
       color: #FFF;
     }
 
-    /* Hero */
+    /* =====================================================================
+       5. SECCIÓN PRINCIPAL (HERO) Y BOTONES DE ACCIÓN
+       ===================================================================== */
     .hero {
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-blue) 45%, var(--electric-blue) 100%);
       color: #FFF;
-      padding: 100px 5% 90px 5%;
+      padding: 90px 5% 80px 5%;
       text-align: center;
     }
     .tag-national {
@@ -183,42 +231,45 @@
       font-weight: 800;
       letter-spacing: 1.5px;
       display: inline-block;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .hero h1 {
-      font-size: 2.8rem;
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
       font-weight: 900;
-      margin: 15px auto;
+      margin: 12px auto;
       max-width: 980px;
       line-height: 1.22;
       text-shadow: 0 2px 10px rgba(0,0,0,0.3);
     }
     .hero p {
-      font-size: 1.12rem;
+      font-size: clamp(0.98rem, 1.8vw, 1.15rem);
       color: #F3F4F6;
       max-width: 820px;
-      margin: 0 auto 35px auto;
+      margin: 0 auto 34px auto;
       font-weight: 500;
     }
     .cta-actions {
       display: flex;
       justify-content: center;
-      gap: 15px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .btn-primary {
       background: var(--gold);
-      color: #000;
-      padding: 15px 34px;
+      color: #071D36;
+      padding: 15px 28px;
       font-weight: 800;
       text-decoration: none;
-      border-radius: 4px;
-      transition: all 0.3s ease;
-      font-size: 0.9rem;
+      border-radius: 5px;
+      transition: all 0.25s ease;
+      font-size: 0.88rem;
       text-transform: uppercase;
       box-shadow: 0 4px 15px rgba(255,215,0,0.3);
       border: none;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
     .btn-primary:hover {
       background: var(--gold-hover);
@@ -227,23 +278,28 @@
     .btn-secondary {
       border: 2px solid #FFF;
       color: #FFF;
-      padding: 13px 32px;
+      padding: 13px 26px;
       font-weight: 700;
       text-decoration: none;
-      border-radius: 4px;
-      font-size: 0.9rem;
+      border-radius: 5px;
+      font-size: 0.88rem;
       text-transform: uppercase;
-      transition: all 0.3s;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
     .btn-secondary:hover {
-      background: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.16);
     }
 
-    /* Métricas */
+    /* =====================================================================
+       6. MÉTRICAS Y FRANJA DE REDES SOCIALES VISIBLES POR PAÍS
+       ===================================================================== */
     .stats-section {
       background: var(--navy-dark);
       color: #FFF;
-      padding: 45px 5%;
+      padding: 40px 5%;
       border-bottom: 1px solid rgba(255,255,255,0.1);
     }
     .stats-grid {
@@ -251,94 +307,112 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 30px;
+      gap: 24px;
       text-align: center;
     }
     .stat-card h3 {
-      font-size: 2.4rem;
+      font-size: 2.2rem;
       color: var(--gold);
       font-weight: 900;
     }
     .stat-card p {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: #E5E7EB;
       text-transform: uppercase;
       font-weight: 700;
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
-    /* Barra Social */
+    /* Franja de Redes Sociales con Íconos Oficiales */
     .social-bar {
-      background: var(--navy-dark);
-      color: #E5E7EB;
-      padding: 16px 5%;
-      text-align: center;
-      font-size: 0.85rem;
+      background: #0B2545;
+      color: #FFFFFF;
+      padding: 18px 5%;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 2px solid var(--gold);
+    }
+    .social-bar-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #F3F4F6;
     }
     .social-buttons {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       flex-wrap: wrap;
       justify-content: center;
     }
-    .social-buttons a {
-      color: var(--gold);
+    .social-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.55);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 30px;
       text-decoration: none;
       font-weight: 700;
+      font-size: 0.84rem;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: color 0.3s;
+      gap: 8px;
+      transition: all 0.25s ease;
     }
-    .social-buttons a svg {
+    .social-pill svg {
       width: 18px;
       height: 18px;
-      fill: currentColor;
+      fill: var(--gold);
+      flex-shrink: 0;
     }
-    .social-buttons a:hover {
-      color: #FFF;
+    .social-pill:hover {
+      background: var(--gold);
+      color: #071D36;
+      transform: translateY(-2px);
+    }
+    .social-pill:hover svg {
+      fill: #071D36;
     }
 
-    /* Servicios */
+    /* =====================================================================
+       7. SERVICIOS, NOSOTROS, CATÁLOGO Y RSE
+       ===================================================================== */
     .services-section {
-      padding: 75px 5%;
+      padding: 70px 5%;
       max-width: 1200px;
       margin: 0 auto;
     }
     .section-title {
       text-align: center;
-      margin-bottom: 45px;
+      margin-bottom: 42px;
     }
     .section-title h2 {
-      font-size: 2.2rem;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
       color: var(--navy-blue);
       font-weight: 800;
     }
     .section-title p {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
       margin-top: 6px;
       font-weight: 500;
     }
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
     }
     .service-card {
       background: #FFF;
       border-radius: 8px;
-      padding: 32px;
+      padding: 30px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.06);
       border-top: 4px solid var(--navy-blue);
-      transition: transform 0.3s;
+      transition: transform 0.25s;
     }
     .service-card:hover {
       transform: translateY(-5px);
@@ -346,70 +420,76 @@
     }
     .service-card h3 {
       color: var(--navy-blue);
-      font-size: 1.18rem;
-      margin-bottom: 12px;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
       font-weight: 800;
     }
     .service-card p {
       color: var(--text-muted);
       font-size: 0.92rem;
-      line-height: 1.6;
     }
 
     /* Misión y Visión */
     .about-section {
-      padding: 75px 5%;
+      padding: 70px 5%;
       background: #FFF;
     }
     .about-container {
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 32px;
     }
     .about-box {
       background: var(--gray-bg);
-      padding: 35px;
+      padding: 32px;
       border-radius: 8px;
       border-left: 4px solid var(--gold);
     }
     .about-box h3 {
       color: var(--navy-blue);
-      font-size: 1.38rem;
-      margin-bottom: 12px;
+      font-size: 1.32rem;
+      margin-bottom: 10px;
       font-weight: 800;
     }
     .about-box p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
-    /* Catálogo */
+    /* Catálogo y Banner de Tienda Online */
     .catalog-section {
-      padding: 75px 5%;
+      padding: 70px 5%;
       max-width: 1200px;
       margin: 0 auto;
     }
     .catalog-header {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
+    }
+    .catalog-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
     }
     .btn-download {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--navy-blue);
       color: #FFF;
-      padding: 13px 26px;
-      border-radius: 4px;
+      padding: 13px 24px;
+      border-radius: 5px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.9rem;
-      margin-top: 15px;
-      transition: background 0.3s;
+      font-size: 0.88rem;
+      transition: background 0.25s;
     }
     .btn-download:hover {
-      background: var(--gold);
-      color: #000;
+      background: var(--electric-blue);
     }
     .iframe-box {
       background: #FFF;
@@ -417,26 +497,32 @@
       overflow: hidden;
       box-shadow: 0 10px 30px rgba(0,0,0,0.1);
       border: 1px solid #E5E7EB;
-      margin-top: 20px;
+      margin-top: 22px;
+    }
+    .iframe-box iframe {
+      width: 100%;
+      height: 620px;
+      border: 0;
+      display: block;
     }
 
     /* RSE */
     .rse-section {
-      padding: 75px 5%;
+      padding: 70px 5%;
       background: var(--navy-dark);
       color: #FFF;
     }
     .rse-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
       max-width: 1200px;
-      margin: 40px auto 0 auto;
+      margin: 36px auto 0 auto;
     }
     .rse-card {
-      background: rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.12);
-      padding: 30px;
+      padding: 28px;
       border-radius: 8px;
     }
     .rse-card span {
@@ -447,7 +533,7 @@
       text-transform: uppercase;
     }
     .rse-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       margin: 10px 0;
       color: #FFF;
     }
@@ -463,19 +549,18 @@
       display: inline-block;
       margin-top: 12px;
     }
-    .rse-link:hover {
-      text-decoration: underline;
-    }
 
-    /* Contacto */
+    /* =====================================================================
+       8. FORMULARIO DE CONTACTO Y TARJETA DE CANALES DIRECTOS
+       ===================================================================== */
     .contact-section {
-      padding: 75px 5%;
-      max-width: 820px;
+      padding: 70px 5%;
+      max-width: 860px;
       margin: 0 auto;
     }
     .contact-card {
       background: var(--gray-card);
-      padding: 45px;
+      padding: 40px;
       border-radius: 8px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.08);
       border-top: 5px solid var(--gold);
@@ -488,13 +573,13 @@
     .contact-card > p {
       color: var(--text-muted);
       font-size: 0.95rem;
-      margin-bottom: 25px;
+      margin-bottom: 24px;
     }
     .direct-contacts {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 15px;
-      margin-bottom: 30px;
+      margin-bottom: 22px;
       padding: 18px;
       background: var(--gray-bg);
       border-radius: 6px;
@@ -504,6 +589,7 @@
       font-size: 0.88rem;
       color: var(--navy-blue);
       font-weight: 700;
+      word-break: break-word;
     }
     .contact-item span {
       display: block;
@@ -516,9 +602,38 @@
       text-decoration: none;
     }
     .contact-item a:hover {
-      color: var(--electric-blue);
       text-decoration: underline;
     }
+
+    /* Redes sociales dentro de la tarjeta de contacto */
+    .contact-socials {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .contact-social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy-blue);
+      color: #FFFFFF;
+      padding: 9px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.25s;
+    }
+    .contact-social-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--gold);
+    }
+    .contact-social-btn:hover {
+      background: var(--electric-blue);
+    }
+
     .form-group {
       margin-bottom: 18px;
       text-align: left;
@@ -569,30 +684,53 @@
       color: #FFF;
       padding: 16px;
       border: none;
-      border-radius: 4px;
+      border-radius: 5px;
       font-weight: 800;
       font-size: 0.98rem;
       cursor: pointer;
-      transition: background 0.3s;
+      transition: background 0.25s;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
     .btn-submit:hover {
       background: var(--gold);
-      color: #000;
+      color: #071D36;
     }
     .hp-field {
       display: none !important;
     }
 
-    /* Footer & Legal */
+    /* =====================================================================
+       9. PIE DE PÁGINA (FOOTER), BANNER DE COOKIES Y MODALES LEGALES
+       ===================================================================== */
     footer {
       background: #040F1E;
       color: #E5E7EB;
       text-align: center;
-      padding: 40px 5%;
+      padding: 42px 5% 95px 5%; /* Espacio inferior extra para que WhatsApp no tape texto */
       font-size: 0.85rem;
       border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .footer-socials a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-socials a svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
     }
     .matriz-info {
       font-size: 0.8rem;
@@ -616,7 +754,6 @@
       text-decoration: underline;
     }
 
-    /* Cookie Banner */
     .cookie-banner {
       position: fixed;
       bottom: 0;
@@ -624,33 +761,27 @@
       right: 0;
       background: #071D36;
       color: #F3F4F6;
-      padding: 16px 5%;
+      padding: 14px 5%;
       border-top: 2px solid var(--gold);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 15px;
       flex-wrap: wrap;
-      z-index: 1100;
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
-      font-size: 0.84rem;
+      z-index: 10000;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.45);
+      font-size: 0.82rem;
     }
-    .cookie-banner.hidden {
-      display: none;
-    }
-    .cookie-actions {
-      display: flex;
-      gap: 10px;
-    }
+    .cookie-banner.hidden { display: none; }
+    .cookie-actions { display: flex; gap: 10px; }
     .btn-cookie-accept {
       background: var(--gold);
       color: #000;
       border: none;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 4px;
       font-weight: 800;
       cursor: pointer;
-      font-size: 0.8rem;
     }
     .btn-cookie-decline {
       background: transparent;
@@ -658,48 +789,35 @@
       border: 1px solid #6B7280;
       padding: 8px 14px;
       border-radius: 4px;
-      font-weight: 600;
       cursor: pointer;
-      font-size: 0.8rem;
     }
 
-    /* Modales Legales */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,0.75);
-      z-index: 1200;
+      z-index: 10001;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
     .modal-box {
       background: #FFF;
       color: #1F2937;
-      max-width: 680px;
+      max-width: 660px;
       width: 100%;
       max-height: 82vh;
       overflow-y: auto;
-      padding: 32px;
+      padding: 30px;
       border-radius: 8px;
       border-top: 5px solid var(--navy-blue);
     }
-    .modal-box h3 {
-      color: var(--navy-blue);
-      margin-bottom: 14px;
-      font-size: 1.35rem;
-    }
-    .modal-box p {
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-      line-height: 1.6;
-    }
+    .modal-box h3 { color: var(--navy-blue); margin-bottom: 12px; }
+    .modal-box p { font-size: 0.9rem; margin-bottom: 12px; }
     .modal-close {
-      margin-top: 16px;
+      margin-top: 14px;
       background: var(--navy-blue);
       color: #FFF;
       border: none;
@@ -709,7 +827,9 @@
       cursor: pointer;
     }
 
-    /* Dark Mode */
+    /* =====================================================================
+       10. MODO OSCURO AUTOMÁTICO Y ADAPTACIÓN RESPONSIVA (MÓVIL, TABLET, PC)
+       ===================================================================== */
     @media (prefers-color-scheme: dark) {
       body { background-color: #0B132B; color: #F3F4F6; }
       .service-card, .about-section, .contact-card, .iframe-box, .modal-box { background-color: #111E38; border-color: #1E293B; color: #F3F4F6; }
@@ -724,35 +844,46 @@
       .form-group label { color: #60A5FA; }
     }
 
-    @media (max-width: 768px) {
-      .navbar { flex-direction: column; gap: 14px; }
-      .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-      .hero h1 { font-size: 2rem; }
-      .contact-card { padding: 25px; }
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .navbar { justify-content: center; }
+      .iframe-box iframe { height: 500px; }
+    }
+
+    /* Smartphone */
+    @media (max-width: 640px) {
+      .navbar { padding: 0.8rem 4%; gap: 10px; }
+      .logo-img { height: 42px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 0.76rem; }
+      .hero { padding: 65px 4% 60px 4%; }
+      .contact-card { padding: 24px 18px; }
+      .iframe-box iframe { height: 380px; }
+      .whatsapp-float {
+        bottom: 16px;
+        right: 16px;
+        padding: 10px 15px;
+        font-size: 0.78rem;
+      }
+      .whatsapp-icon { width: 24px; height: 24px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP DINÁMICO -->
-  <a id="wa-float-link" href="https://wa.me/573219216097" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contacto directo por WhatsApp">
+  <!-- BOTÓN FLOTANTE DE WHATSAPP ANIMADO Y SIEMPRE VISIBLE -->
+  <a id="wa-float-link" href="https://wa.me/573219216097" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat directo por WhatsApp">
     <svg viewBox="0 0 32 32" class="whatsapp-icon">
       <path fill="#FFF" d="M16 2a13 13 0 0 0-11 19.8L3 29l7.3-1.9A13 13 0 1 0 16 2zm0 23.8a10.8 10.8 0 0 1-5.5-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.5A10.8 10.8 0 1 1 16 25.8zm5.9-8.1c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5.2-.7.4-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.4.1-.6s-.7-1.8-1-2.4c-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.7.1-1.1.5-.4.4-1.5 1.5-1.5 3.6s1.5 4.2 1.7 4.5c.2.3 3 4.6 7.3 6.4 1 .4 1.8.7 2.4.9 1 .3 2 .3 2.7.2.8-.1 2.5-1 2.8-2 .4-.9.4-1.7.3-1.8-.1-.2-.3-.3-.6-.4z"/>
     </svg>
+    <span id="wa-float-text">WhatsApp CO</span>
   </a>
 
-  <!-- NAVBAR INSTITUCIONAL -->
+  <!-- ENCABEZADO CON LOGO ORIGINAL DEL REPOSITORIO Y BOTÓN A TIENDA -->
   <header class="navbar">
     <a href="#inicio" class="logo-container">
-      <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo MILOR">
-        <polygon points="50,5 90,27.5 90,72.5 50,95 10,72.5 10,27.5" stroke="#FFD700" stroke-width="6" fill="none"/>
-        <path d="M30 65 V35 L50 50 L70 35 V65" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="50" cy="50" r="6" fill="#FFD700"/>
-      </svg>
-      <div class="logo-text-group">
-        <span class="logo-title">MILOR</span>
-        <span id="brand-subtitle" class="logo-subtitle">COLOMBIA • FILIAL LATAM</span>
-      </div>
+      <img src="./LogoMilor.png" alt="Logo oficial MILOR" class="logo-img" />
+      <span id="brand-subtitle" class="logo-subtitle">COLOMBIA • FILIAL LATAM</span>
     </a>
 
     <nav class="nav-links" aria-label="Navegación principal">
@@ -762,14 +893,15 @@
       <a href="#catalogo" data-i18n="nav_catalog">Catálogo</a>
       <a href="#rse" data-i18n="nav_rse">RSE</a>
       <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+      <a href="https://milormx.store" target="_blank" rel="noopener noreferrer" class="nav-store-btn" id="nav-store-link">🛒 Tienda Online</a>
     </nav>
 
     <div class="selectors">
-      <div class="switch-pill" role="group" aria-label="País / Region">
-        <button type="button" id="btn-co" class="switch-btn active" onclick="setRegion('CO')">🇨🇴 CO</button>
-        <button type="button" id="btn-mx" class="switch-btn" onclick="setRegion('MX')">🇲🇽 MX</button>
+      <div class="switch-pill" role="group" aria-label="Seleccionar País">
+        <button type="button" id="btn-co" class="switch-btn active" onclick="setRegion('CO')">CO</button>
+        <button type="button" id="btn-mx" class="switch-btn" onclick="setRegion('MX')">MX</button>
       </div>
-      <div class="switch-pill" role="group" aria-label="Idioma / Language">
+      <div class="switch-pill" role="group" aria-label="Seleccionar Idioma">
         <button type="button" id="btn-es" class="switch-btn active" onclick="setLang('ES')">ES</button>
         <button type="button" id="btn-en" class="switch-btn" onclick="setLang('EN')">EN</button>
       </div>
@@ -777,16 +909,15 @@
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- SECCIÓN HERO -->
     <section id="inicio" class="hero">
-      <div class="hero-container">
-        <span id="hero-tag" class="tag-national">PRIMERA FILIAL INTERNACIONAL • LATAM</span>
-        <h1 id="hero-title">Soluciones de Ingeniería, Biopolímeros e Infraestructura en Colombia</h1>
-        <p id="hero-desc">Hub estratégico de Grupo MILOR para Sudamérica. Transferencia tecnológica de la casa matriz mexicana adaptada a los requerimientos de la industria y la obra civil colombiana.</p>
-        <div class="cta-actions">
-          <a href="#catalogo" id="cta-catalog" class="btn-primary">Ver Catálogo Técnico</a>
-          <a href="#contacto" id="cta-contact" class="btn-secondary">Contactar Filial Colombia</a>
-        </div>
+      <span id="hero-tag" class="tag-national">PRIMERA FILIAL INTERNACIONAL • LATAM</span>
+      <h1 id="hero-title">Soluciones de Ingeniería, Biopolímeros e Infraestructura en Colombia</h1>
+      <p id="hero-desc">Hub estratégico de Grupo MILOR para Sudamérica. Transferencia tecnológica de la casa matriz mexicana adaptada a los requerimientos de la industria y la obra civil colombiana.</p>
+      <div class="cta-actions">
+        <a href="https://milormx.store" target="_blank" rel="noopener noreferrer" id="cta-store" class="btn-primary">🛒 Ir a Tienda MILOR</a>
+        <a href="#catalogo" id="cta-catalog" class="btn-secondary">Ver Catálogo Técnico</a>
+        <a href="#contacto" id="cta-contact" class="btn-secondary">Contactar Filial Colombia</a>
       </div>
     </section>
 
@@ -812,9 +943,9 @@
       </div>
     </section>
 
-    <!-- BARRA DE REDES SOCIALES -->
-    <section class="social-bar">
-      <span id="social-label">Canales Oficiales Colombia & Grupo:</span>
+    <!-- BARRA DE REDES SOCIALES VISIBLES CON ÍCONOS SEGÚN PAÍS -->
+    <section class="social-bar" aria-label="Redes sociales oficiales">
+      <span id="social-label" class="social-bar-title">Redes Oficiales Colombia:</span>
       <div id="social-links" class="social-buttons"></div>
     </section>
 
@@ -848,12 +979,12 @@
     <section id="nosotros" class="about-section">
       <div class="about-container">
         <div class="about-box">
-          <h3 id="mission-t">🎯 Misión Filial Colombia</h3>
+          <h3 id="mission-t">🎯 Misión Corporativa</h3>
           <p id="mission-d">Posicionar a MILOR como el aliado estratégico preferido para la provisión de biopolímeros, sistemas de conducción y gerencia de obra civil, garantizando estándares internacionales de calidad y sostenibilidad tecnológica.</p>
         </div>
         <div class="about-box">
-          <h3 id="vision-t">👁️ Visión Filial & Expansión LATAM</h3>
-          <p id="vision-d">Consolidar nuestra operación como el hub operativo y técnico líder de MILOR en la región, escalando soluciones de infraestructura resilientes para el año 2030.</p>
+          <h3 id="vision-t">👁️ Visión & Expansión LATAM</h3>
+          <p id="vision-d">Consolidar nuestra operación binacional como referente técnico y logístico en Latinoamérica, escalando soluciones de infraestructura resilientes para el año 2030.</p>
         </div>
       </div>
     </section>
@@ -865,13 +996,17 @@
           <h2 id="cat-title">Catálogo Comercial & Técnico 2026</h2>
           <p id="cat-sub">Consulte nuestro portafolio de aisladores, biopolímeros y equipamiento técnico oficial.</p>
         </div>
-        <a href="https://drive.google.com/file/d/1cbvyztUjPfqpzT1CJfhwLe5qxH6lpw7P/view?usp=sharing" target="_blank" rel="noopener noreferrer" id="cat-btn" class="btn-download">
-          📥 Descargar Catálogo PDF Completo
-        </a>
+        <div class="catalog-actions">
+          <a href="https://drive.google.com/file/d/1cbvyztUjPfqpzT1CJfhwLe5qxH6lpw7P/view?usp=sharing" target="_blank" rel="noopener noreferrer" id="cat-btn" class="btn-download">
+            📥 Descargar Catálogo PDF Completo
+          </a>
+          <a href="https://milormx.store" target="_blank" rel="noopener noreferrer" id="cat-store-btn" class="btn-primary">
+            🛒 Comprar / Cotizar en Tienda Online
+          </a>
+        </div>
       </div>
       <div class="iframe-box">
-        <iframe src="https://drive.google.com/file/d/1cbvyztUjPfqpzT1CJfhwLe5qxH6lpw7P/preview" width="100%" height="700" loading="lazy" title="Catálogo MILOR 2026">
-        </iframe>
+        <iframe src="https://drive.google.com/file/d/1cbvyztUjPfqpzT1CJfhwLe5qxH6lpw7P/preview" loading="lazy" title="Catálogo MILOR 2026"></iframe>
       </div>
     </section>
 
@@ -881,7 +1016,7 @@
         <h2 id="rse-title" style="color: #FFF;">Responsabilidad Social Empresarial Binacional</h2>
         <p id="rse-sub" style="color: #E5E7EB;">Impulsando la cultura, el arte transformador y los lazos entre México y Colombia.</p>
         <div style="margin-top: 20px;">
-          <a href="https://drive.google.com/file/d/1JRbtQC7NbIuRXLca-Vl6NMNo6EiQY-6v/view?usp=sharing" target="_blank" rel="noopener noreferrer" id="rse-pdf-btn" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
+          <a href="https://drive.google.com/file/d/1JRbtQC7NbIuRXLca-Vl6NMNo6EiQY-6v/view?usp=sharing" target="_blank" rel="noopener noreferrer" id="rse-pdf-btn" class="btn-primary">
             📄 Ver Documento Oficial de RSE (PDF)
           </a>
         </div>
@@ -908,15 +1043,22 @@
       </div>
     </section>
 
-    <!-- CONTACTO -->
+    <!-- FORMULARIO DE CONTACTO CON CORREO Y REDES DINÁMICAS POR PAÍS -->
     <section id="contacto" class="contact-section">
       <div class="contact-card">
         <h2 id="contact-title">Contacto Comercial Filial Colombia</h2>
         <p id="contact-sub">Atención directa para cotizaciones de tuberías, biopolímeros y gerencia de proyectos.</p>
 
+        <!-- Datos directos (WhatsApp, Sede, Email del país seleccionado) -->
         <div id="direct-contacts" class="direct-contacts"></div>
 
-        <form id="milor-form" action="https://formsubmit.co/2021.milor@gmail.com" method="POST">
+        <!-- Botones de redes sociales del país activo -->
+        <div id="contact-socials" class="contact-socials"></div>
+
+        <!-- El action de este formulario cambia por JS:
+             CO -> https://formsubmit.co/milorcolombia2026@gmail.com
+             MX -> https://formsubmit.co/2021.milor@gmail.com -->
+        <form id="milor-form" action="https://formsubmit.co/milorcolombia2026@gmail.com" method="POST">
           <input type="hidden" name="_captcha" value="true">
           <input type="hidden" id="form-subject" name="_subject" value="Nueva consulta desde la web MILOR (CO)">
           <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -957,9 +1099,10 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER CON REDES SOCIALES DEL PAÍS ACTIVO -->
   <footer>
     <p id="footer-main"><strong>MILOR</strong> &copy; 2026 — Ingeniería, Biopolímeros e Infraestructura.</p>
+    <div id="footer-socials" class="footer-socials"></div>
     <p id="footer-sub" class="matriz-info">Operación Colombia • Sede Matriz: Texcoco, Estado de México.</p>
     <div class="legal-links">
       <button type="button" onclick="openModal('privacy')">Política de Privacidad</button>
@@ -967,7 +1110,7 @@
     </div>
   </footer>
 
-  <!-- COOKIE BANNER -->
+  <!-- AVISO DE COOKIES -->
   <div id="cookie-banner" class="cookie-banner hidden" role="region" aria-label="Aviso de cookies">
     <p id="cookie-text">Utilizamos almacenamiento local esencial para recordar tu preferencia de país e idioma sin rastreadores invasivos.</p>
     <div class="cookie-actions">
@@ -985,25 +1128,38 @@
     </div>
   </div>
 
+  <!-- =====================================================================
+       11. LÓGICA INTELIGENTE (DETECCIÓN DE PAÍS/IDIOMA, CORREOS Y REDES)
+       Edita aquí teléfonos, correos o enlaces de redes sociales si cambian.
+       ===================================================================== -->
   <script>
+    const ICON_IG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`;
+    const ICON_FB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>`;
+
     const CONFIG = {
       CO: {
         wa: "573219216097",
         waDisplay: "+57 321 921 6097",
+        waBadgeES: "WhatsApp Colombia",
+        waBadgeEN: "WhatsApp Colombia",
+        email: "milorcolombia2026@gmail.com",
         location: "Colombia",
         ig: "https://www.instagram.com/milorcolombia2026/",
-        igHandle: "@milorcolombia2026",
+        igLabel: "Instagram (@milorcolombia2026)",
         fb: "https://www.facebook.com/people/Milorcolombia2026/61593377231170/",
-        fbLabel: "Facebook Colombia"
+        fbLabel: "Facebook (Milorcolombia2026)"
       },
       MX: {
         wa: "525951018365",
         waDisplay: "+52 595 101 8365",
+        waBadgeES: "WhatsApp México",
+        waBadgeEN: "WhatsApp Mexico",
+        email: "2021.milor@gmail.com",
         location: "Texcoco, Estado de México",
         ig: "https://www.instagram.com/milor_mx/",
-        igHandle: "@milor_mx",
+        igLabel: "Instagram (@milor_mx)",
         fb: "https://www.facebook.com/p/Milor-Mx-61576844482856/",
-        fbLabel: "Facebook México"
+        fbLabel: "Facebook (Milor Mx)"
       }
     };
 
@@ -1011,6 +1167,7 @@
       ES: {
         langAttr: "es",
         nav_home: "Inicio", nav_services: "Servicios", nav_about: "Nosotros", nav_catalog: "Catálogo", nav_rse: "RSE", nav_contact: "Contacto",
+        nav_store: "🛒 Tienda Online",
         brand_co: "COLOMBIA • FILIAL LATAM", brand_mx: "MÉXICO • SEDE MATRIZ",
         hero_tag_co: "PRIMERA FILIAL INTERNACIONAL • LATAM",
         hero_tag_mx: "SEDE MATRIZ • TEXCOCO, ESTADO DE MÉXICO",
@@ -1018,6 +1175,7 @@
         hero_title_mx: "Soluciones de Ingeniería, Biopolímeros e Infraestructura en México",
         hero_desc_co: "Hub estratégico de Grupo MILOR para Sudamérica. Transferencia tecnológica de la casa matriz mexicana adaptada a los requerimientos de la industria y la obra civil colombiana.",
         hero_desc_mx: "Casa matriz de Grupo MILOR con más de 12 años de experiencia en biopolímeros avanzados, sistemas de conducción hidráulica, obra civil e infraestructura eléctrica.",
+        cta_store: "🛒 Ir a Tienda MILOR",
         cta_catalog: "Ver Catálogo Técnico",
         cta_contact_co: "Contactar Filial Colombia",
         cta_contact_mx: "Contactar Sede México",
@@ -1026,7 +1184,8 @@
         stat2_lbl: "Respaldo de Conducción Ejecutada",
         stat3_val: "+12 Años", stat3_lbl: "Experiencia del Grupo Matriz",
         stat4_val: "Binacional", stat4_lbl: "Operación Integrada MX - CO",
-        social_label: "Canales Oficiales:",
+        social_label_co: "Redes Oficiales MILOR Colombia:",
+        social_label_mx: "Redes Oficiales MILOR México:",
         srv_title: "Líneas Estratégicas y Soluciones de Ingeniería",
         srv_sub: "Innovación tecnológica en biopolímeros, tuberías de alta especificación y consultoría técnica.",
         srv1_t: "🧬 Biopolímeros & Polímeros Avanzados",
@@ -1044,6 +1203,7 @@
         cat_title: "Catálogo Comercial & Técnico 2026",
         cat_sub: "Consulte nuestro portafolio de aisladores, biopolímeros y equipamiento técnico oficial.",
         cat_btn: "📥 Descargar Catálogo PDF Completo",
+        cat_store_btn: "🛒 Comprar / Cotizar en Tienda Online",
         rse_title: "Responsabilidad Social Empresarial Binacional",
         rse_sub: "Impulsando la cultura, el arte transformador y los lazos entre México y Colombia.",
         rse_pdf_btn: "📄 Ver Documento Oficial de RSE (PDF)",
@@ -1057,9 +1217,9 @@
         contact_title_co: "Contacto Comercial Filial Colombia",
         contact_title_mx: "Contacto Comercial Sede México",
         contact_sub: "Atención directa para cotizaciones de tuberías, biopolímeros y gerencia de proyectos.",
-        lbl_wa: "WhatsApp Directo", lbl_addr: "Sede / Cobertura", lbl_email: "Correo Corporativo",
+        lbl_wa: "WhatsApp Directo", lbl_addr: "Sede / Cobertura", lbl_email: "Correo Oficial",
         lbl_nombre: "Nombre Completo / Empresa", ph_nombre: "Ej. Constructora Andina S.A.S.",
-        lbl_correo: "Correo Electrónico", ph_correo: "contacto@empresa.co",
+        lbl_correo: "Correo Electrónico", ph_correo: "contacto@empresa.com",
         lbl_telefono: "Teléfono / WhatsApp", lbl_mensaje: "Detalle del Requerimiento u Obra",
         ph_mensaje: "Especificaciones del proyecto, biopolímeros, tuberías o licitaciones...",
         lbl_consent: "Acepto la", lbl_consent_and: "y los",
@@ -1072,6 +1232,7 @@
       EN: {
         langAttr: "en",
         nav_home: "Home", nav_services: "Services", nav_about: "About", nav_catalog: "Catalog", nav_rse: "CSR", nav_contact: "Contact",
+        nav_store: "🛒 Online Store",
         brand_co: "COLOMBIA • LATAM BRANCH", brand_mx: "MEXICO • HEADQUARTERS",
         hero_tag_co: "FIRST INTERNATIONAL BRANCH • LATAM",
         hero_tag_mx: "HEADQUARTERS • TEXCOCO, STATE OF MEXICO",
@@ -1079,6 +1240,7 @@
         hero_title_mx: "Engineering, Biopolymers & Infrastructure Solutions in Mexico",
         hero_desc_co: "MILOR Group strategic hub for South America. Technology transfer from our Mexican headquarters adapted to Colombian industrial and civil works requirements.",
         hero_desc_mx: "MILOR Group headquarters with 12+ years of experience in advanced biopolymers, hydraulic pipeline systems, civil engineering, and electrical infrastructure.",
+        cta_store: "🛒 Visit MILOR Store",
         cta_catalog: "View Technical Catalog",
         cta_contact_co: "Contact Colombia Branch",
         cta_contact_mx: "Contact Mexico HQ",
@@ -1087,7 +1249,8 @@
         stat2_lbl: "Executed Pipeline Backing",
         stat3_val: "12+ Years", stat3_lbl: "Parent Group Experience",
         stat4_val: "Binational", stat4_lbl: "Integrated MX - CO Operation",
-        social_label: "Official Channels:",
+        social_label_co: "Official Channels MILOR Colombia:",
+        social_label_mx: "Official Channels MILOR Mexico:",
         srv_title: "Strategic Lines & Engineering Solutions",
         srv_sub: "Technological innovation in biopolymers, high-spec piping systems, and technical consulting.",
         srv1_t: "🧬 Biopolymers & Advanced Polymers",
@@ -1105,6 +1268,7 @@
         cat_title: "2026 Commercial & Technical Catalog",
         cat_sub: "Explore our official portfolio of insulators, biopolymers, and technical equipment.",
         cat_btn: "📥 Download Full PDF Catalog",
+        cat_store_btn: "🛒 Shop / Quote in Online Store",
         rse_title: "Binational Corporate Social Responsibility",
         rse_sub: "Promoting culture, transformative art, and ties between Mexico and Colombia.",
         rse_pdf_btn: "📄 View Official CSR Document (PDF)",
@@ -1118,7 +1282,7 @@
         contact_title_co: "Commercial Contact — Colombia Branch",
         contact_title_mx: "Commercial Contact — Mexico Headquarters",
         contact_sub: "Direct assistance for quotes on piping, biopolymers, and project management.",
-        lbl_wa: "Direct WhatsApp", lbl_addr: "Location / Coverage", lbl_email: "Corporate Email",
+        lbl_wa: "Direct WhatsApp", lbl_addr: "Location / Coverage", lbl_email: "Official Email",
         lbl_nombre: "Full Name / Company", ph_nombre: "e.g. Constructora Andina S.A.S.",
         lbl_correo: "Email Address", ph_correo: "contact@company.com",
         lbl_telefono: "Phone / WhatsApp", lbl_mensaje: "Project or Requirement Details",
@@ -1135,15 +1299,16 @@
     let currentRegion = "CO";
     let currentLang = "ES";
 
+    /* Detecta país por zona horaria local (sin APIs externas) o preferencia guardada */
     function detectInitialPreferences() {
       const savedRegion = localStorage.getItem("milor_region");
       const savedLang = localStorage.getItem("milor_lang");
+
       if (savedRegion === "CO" || savedRegion === "MX") {
         currentRegion = savedRegion;
       } else {
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-        if (tz.includes("Mexico")) currentRegion = "MX";
-        else currentRegion = "CO";
+        currentRegion = tz.includes("Mexico") ? "MX" : "CO";
       }
 
       if (savedLang === "ES" || savedLang === "EN") {
@@ -1166,6 +1331,7 @@
       renderUI();
     }
 
+    /* Actualiza todos los textos, redes sociales, WhatsApp y correo de destino */
     function renderUI() {
       const t = I18N[currentLang];
       const r = CONFIG[currentRegion];
@@ -1182,10 +1348,12 @@
         if (t[key]) el.textContent = t[key];
       });
 
+      document.getElementById("nav-store-link").textContent = t.nav_store;
       document.getElementById("brand-subtitle").textContent = isCO ? t.brand_co : t.brand_mx;
       document.getElementById("hero-tag").textContent = isCO ? t.hero_tag_co : t.hero_tag_mx;
       document.getElementById("hero-title").textContent = isCO ? t.hero_title_co : t.hero_title_mx;
       document.getElementById("hero-desc").textContent = isCO ? t.hero_desc_co : t.hero_desc_mx;
+      document.getElementById("cta-store").textContent = t.cta_store;
       document.getElementById("cta-catalog").textContent = t.cta_catalog;
       document.getElementById("cta-contact").textContent = isCO ? t.cta_contact_co : t.cta_contact_mx;
 
@@ -1197,11 +1365,19 @@
       document.getElementById("stat4-val").textContent = t.stat4_val;
       document.getElementById("stat4-lbl").textContent = t.stat4_lbl;
 
-      document.getElementById("social-label").textContent = t.social_label;
+      /* Renderizado de Redes Sociales visibles con íconos en franja superior, contacto y footer */
+      document.getElementById("social-label").textContent = isCO ? t.social_label_co : t.social_label_mx;
       document.getElementById("social-links").innerHTML = `
-        <a href="${r.ig}" target="_blank" rel="noopener noreferrer">Instagram ${r.igHandle}</a>
-        <a href="${r.fb}" target="_blank" rel="noopener noreferrer">${r.fbLabel}</a>
-        <a href="https://www.instagram.com/milor_mx/" target="_blank" rel="noopener noreferrer">Matriz @milor_mx</a>
+        <a href="${r.ig}" target="_blank" rel="noopener noreferrer" class="social-pill">${ICON_IG} ${r.igLabel}</a>
+        <a href="${r.fb}" target="_blank" rel="noopener noreferrer" class="social-pill">${ICON_FB} ${r.fbLabel}</a>
+      `;
+      document.getElementById("contact-socials").innerHTML = `
+        <a href="${r.ig}" target="_blank" rel="noopener noreferrer" class="contact-social-btn">${ICON_IG} ${r.igLabel}</a>
+        <a href="${r.fb}" target="_blank" rel="noopener noreferrer" class="contact-social-btn">${ICON_FB} ${r.fbLabel}</a>
+      `;
+      document.getElementById("footer-socials").innerHTML = `
+        <a href="${r.ig}" target="_blank" rel="noopener noreferrer">${ICON_IG} ${r.igLabel}</a>
+        <a href="${r.fb}" target="_blank" rel="noopener noreferrer">${ICON_FB} ${r.fbLabel}</a>
       `;
 
       document.getElementById("srv-title").textContent = t.srv_title;
@@ -1223,6 +1399,7 @@
       document.getElementById("cat-title").textContent = t.cat_title;
       document.getElementById("cat-sub").textContent = t.cat_sub;
       document.getElementById("cat-btn").textContent = t.cat_btn;
+      document.getElementById("cat-store-btn").textContent = t.cat_store_btn;
 
       document.getElementById("rse-title").textContent = t.rse_title;
       document.getElementById("rse-sub").textContent = t.rse_sub;
@@ -1237,9 +1414,11 @@
       document.getElementById("rse3-t").textContent = t.rse3_t;
       document.getElementById("rse3-d").textContent = t.rse3_d;
 
+      /* Cambio automático del correo destino del formulario según el país */
+      document.getElementById("milor-form").action = `https://formsubmit.co/${r.email}`;
       document.getElementById("contact-title").textContent = isCO ? t.contact_title_co : t.contact_title_mx;
       document.getElementById("contact-sub").textContent = t.contact_sub;
-      document.getElementById("form-subject").value = `Nueva consulta desde la web MILOR (${currentRegion} - ${currentLang})`;
+      document.getElementById("form-subject").value = `Nueva consulta web MILOR (${currentRegion} - ${currentLang})`;
 
       document.getElementById("direct-contacts").innerHTML = `
         <div class="contact-item">
@@ -1252,7 +1431,7 @@
         </div>
         <div class="contact-item">
           <span>${t.lbl_email}:</span>
-          <a href="mailto:2021.milor@gmail.com">2021.milor@gmail.com</a>
+          <a href="mailto:${r.email}">${r.email}</a>
         </div>
       `;
 
@@ -1262,6 +1441,7 @@
           : `Hello MILOR (${r.location}), I would like technical and commercial information.`
       );
       document.getElementById("wa-float-link").href = `https://wa.me/${r.wa}?text=${waMsg}`;
+      document.getElementById("wa-float-text").textContent = currentLang === "ES" ? r.waBadgeES : r.waBadgeEN;
 
       document.getElementById("lbl-nombre").textContent = t.lbl_nombre;
       document.getElementById("nombre").placeholder = t.ph_nombre;
@@ -1295,8 +1475,8 @@
       if (type === "privacy") {
         title.textContent = currentLang === "ES" ? "Política de Privacidad y Datos" : "Privacy & Data Policy";
         body.innerHTML = currentLang === "ES"
-          ? "<p>MILOR trata los datos ingresados en el formulario de contacto únicamente para responder solicitudes comerciales y técnicas en Colombia y México.</p><p>No instalamos scripts de grabación de teclas ni compartimos información con terceros no autorizados.</p>"
-          : "<p>MILOR processes contact form data solely to respond to commercial and technical inquiries across Colombia and Mexico.</p><p>No keystroke recording scripts are used and personal data is not sold or shared with unauthorized third parties.</p>";
+          ? "<p>MILOR trata los datos ingresados en el formulario de contacto únicamente para responder solicitudes comerciales y técnicas en Colombia (milorcolombia2026@gmail.com) y México (2021.milor@gmail.com).</p><p>No utilizamos rastreadores invasivos ni compartimos información con terceros no autorizados.</p>"
+          : "<p>MILOR processes contact form data solely to respond to commercial and technical inquiries across Colombia (milorcolombia2026@gmail.com) and Mexico (2021.milor@gmail.com).</p><p>No invasive trackers are used and personal data is not sold or shared with unauthorized third parties.</p>";
       } else {
         title.textContent = currentLang === "ES" ? "Términos y Condiciones" : "Terms & Conditions";
         body.innerHTML = currentLang === "ES"
