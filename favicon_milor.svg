@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="55%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#04196b" />
+      <stop offset="65%" stop-color="#020c3b" />
+      <stop offset="100%" stop-color="#010621" />
+    </radialGradient>
+    <linearGradient id="stripeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d65b8" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#05236e" stop-opacity="0.1" />
+    </linearGradient>
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000414" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  
+  <rect width="512" height="512" rx="96" fill="url(#bgGrad)" />
+
+  
+  <g clip-path="inset(0 round 96px)">
+    <polygon points="240,0 390,0 512,122 512,272" fill="url(#stripeGrad)" />
+    <polygon points="410,0 512,0 512,102" fill="#2374cf" fill-opacity="0.35" />
+    <polygon points="0,310 202,512 95,512 0,417" fill="url(#stripeGrad)" />
+  </g>
+
+  
+  <text x="256" y="345" font-family="&#39;Arial Narrow&#39;, &#39;Impact&#39;, &#39;Roboto Condensed&#39;, sans-serif" font-weight="800" font-size="290" fill="#ffffff" text-anchor="middle" letter-spacing="-4" filter="url(#dropShadow)">M</text>
+</svg>
